@@ -10,16 +10,19 @@
     "@testing-library/user-event": "^13.5.0",
     "@upliftai/assistants-react": "^0.0.3",
     "livekit-client": "^2.15.8",
+    "lucide-react": "^0.545.0",
+    "ogl": "^1.0.11",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "bun run react-scripts start",
+    "start": "bun run react-scripts start",
+    "build": "bun run react-scripts build",
+    "test": "bun run react-scripts test",
+    "eject": "bun run react-scripts eject"
   },
   "eslintConfig": {
     "extends": [

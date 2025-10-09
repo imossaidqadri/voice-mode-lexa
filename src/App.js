@@ -1,22 +1,29 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { UpliftAIRoom } from '@upliftai/assistants-react';
-import AssistantView from './components/AssistantView';
+import { VoiceInterface } from './components/VoiceInterface';
+import { customTools } from './tools/customTools';
 import './App.css';
+import './voice.css';
 
 function App() {
   const [sessionData, setSessionData] = useState(null);
-  const [assistantId, setAssistantId] = useState(process.env.REACT_APP_ASSISTANT_ID || '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Get Assistant ID from environment variable
+  const assistantId = process.env.REACT_APP_ASSISTANT_ID;
+
   const connectToAssistant = async () => {
-    if (!assistantId.trim()) {
-      setError('Please enter an Assistant ID');
+    if (!assistantId || !assistantId.trim()) {
+      setError('Assistant ID not configured. Please set REACT_APP_ASSISTANT_ID in your .env file');
       return;
     }
 
     setLoading(true);
     setError(null);
+
+    console.log('🔌 Connecting to assistant:', assistantId);
+    console.log('🔧 Tools available:', customTools.length);
 
     try {
       const response = await fetch(
@@ -27,20 +34,26 @@ function App() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            participantName: 'Demo User',
+            participantName: 'Voice User',
           }),
         }
       );
+
+      console.log('📡 Session API response status:', response.status);
 
       if (!response.ok) {
         throw new Error(`Failed to create session: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('✅ Session created:', {
+        hasToken: !!data.token,
+        wsUrl: data.wsUrl
+      });
       setSessionData(data);
     } catch (err) {
       setError(err.message || 'Failed to connect to assistant');
-      console.error('Connection error:', err);
+      console.error('❌ Connection error:', err);
     } finally {
       setLoading(false);
     }
@@ -51,53 +64,52 @@ function App() {
     setError(null);
   };
 
-  if (!sessionData) {
-    return (
-      <div className="App">
-        <div className="container">
-          <h1>Voice Assistant Demo</h1>
-
-          {error && <div className="error-message">{error}</div>}
-
-          <div className="connect-section">
-            <input
-              type="text"
-              placeholder="Enter Assistant ID"
-              value={assistantId}
-              onChange={(e) => setAssistantId(e.target.value)}
-              className="assistant-id-input"
-            />
-            <button
-              onClick={connectToAssistant}
-              disabled={loading}
-              className="connect-button"
-            >
-              {loading ? 'Connecting...' : 'Start Voice Assistant'}
-            </button>
-            <p className="instructions">
-              Enter your Assistant ID and click to start talking with your AI assistant
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Auto-connect on mount
+  useEffect(() => {
+    if (!sessionData && !loading) {
+      connectToAssistant();
+    }
+  }, []);
 
   return (
     <div className="App">
-      <div className="container">
-        <h1>Voice Assistant Demo</h1>
+      {error && (
+        <div className="error-overlay">
+          <div className="error-content">
+            <div className="error-message">{error}</div>
+            <button onClick={connectToAssistant} className="retry-button">
+              Retry Connection
+            </button>
+          </div>
+        </div>
+      )}
+
+      {loading && !error && (
+        <div className="loading-overlay">
+          <div className="loading-spinner"></div>
+          <p className="loading-text">Connecting to Voice Assistant...</p>
+        </div>
+      )}
+
+      {sessionData && (
         <UpliftAIRoom
           token={sessionData.token}
           serverUrl={sessionData.wsUrl}
           connect={true}
           audio={true}
           video={false}
+          tools={customTools}
           onDisconnected={handleDisconnect}
+          onToolsChange={(tools) => {
+            console.log('🔧 Tools changed:', tools.map(t => t.name));
+          }}
+          onConnectionChange={(connected, agentIdentity) => {
+            console.log('🔌 Connection changed:', { connected, agentIdentity });
+          }}
         >
-          <AssistantView onDisconnect={handleDisconnect} />
+          <VoiceInterface onDisconnect={handleDisconnect} />
         </UpliftAIRoom>
-      </div>
+      )}
     </div>
   );
 }
