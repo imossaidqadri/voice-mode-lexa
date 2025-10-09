@@ -17,98 +17,44 @@ audio[data-livekit-audio] {
   }
 }
 
-/* Loading overlay */
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-
-.loading-spinner {
-  width: 64px;
-  height: 64px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #10b981;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
+/* Loading overlay */
+.loading-overlay {
+  @apply fixed inset-0 bg-white flex flex-col items-center justify-center z-[100];
+}
+
+.loading-spinner {
+  @apply w-16 h-16 border-4 border-gray-100 border-t-emerald-500 rounded-full;
+  animation: spin 1s linear infinite;
+}
+
 .loading-text {
-  margin-top: 24px;
-  font-size: 16px;
-  color: #6b7280;
-  font-weight: 500;
+  @apply mt-6 text-base text-gray-500 font-medium;
 }
 
 /* Error overlay */
 .error-overlay {
-  position: fixed;
-  inset: 0;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
+  @apply fixed inset-0 bg-white flex items-center justify-center z-[100];
 }
 
 .error-content {
-  text-align: center;
-  max-width: 500px;
-  padding: 40px;
+  @apply text-center max-w-md p-10;
 }
 
 .error-message {
-  background: #fee;
-  border: 2px solid #fcc;
-  color: #c33;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  font-size: 16px;
+  @apply bg-red-50 border-2 border-red-300 text-red-700 p-5 rounded-xl mb-6 text-base;
 }
 
 .retry-button {
-  background: #10b981;
-  color: white;
-  border: none;
-  padding: 14px 32px;
-  border-radius: 24px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
+  @apply bg-emerald-500 text-white border-none px-8 py-3.5 rounded-3xl text-base font-semibold cursor-pointer transition-all duration-200;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .retry-button:hover {
-  transform: translateY(-2px);
+  @apply -translate-y-0.5;
   box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
-}
-
-/* Lucide icon sizing classes for compatibility */
-.w-6 {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.h-6 {
-  height: 1.5rem;
-}
-
-.w-full {
-  width: 100%;
-}
-
-.h-full {
-  height: 100%;
 }

@@ -99,77 +99,20 @@ export function VoiceInterface({ onDisconnect }) {
   const statusInfo = getStatusInfo();
 
   return (
-    <div
-      style={{
-        background: 'white',
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        padding: '0'
-      }}
-    >
+    <div className="relative w-full h-full bg-white">
       {/* Hidden audio track */}
       {agentTrack && <AudioTrack trackRef={agentTrack} />}
 
-      {/* Status Label */}
-      <div style={{
-        position: 'fixed',
-        bottom: '180px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 9999
-      }}>
-        <div style={{
-          padding: '12px 32px',
-          borderRadius: '24px',
-          background: 'white',
-          border: `2px solid ${statusInfo.color}`,
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px'
-        }}>
-          <div style={{
-            width: '8px',
-            height: '8px',
-            borderRadius: '50%',
-            background: statusInfo.color,
-            animation: isOrbActive ? 'pulse 2s infinite' : 'none'
-          }} />
-          <span style={{
-            fontSize: '16px',
-            fontWeight: 600,
-            color: statusInfo.color
-          }}>
-            {statusInfo.text}
-          </span>
-        </div>
-      </div>
-
       {/* Shader-based Orb visualization */}
-      <div style={{
-        position: 'absolute',
-        top: '0',
-        left: '0',
-        width: '100vw',
-        height: 'calc(100vh - 180px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        <div style={{
-          width: 'min(90vw, calc(100vh - 240px))',
-          height: 'min(90vw, calc(100vh - 240px))',
-          maxWidth: '1000px',
-          maxHeight: '1000px',
-          transform: `scale(${1 + (volumeLevel * 0.3)})`,
-          transition: 'transform 0.15s ease-out',
-          filter: `drop-shadow(0 0 ${60 + (volumeLevel * 80)}px rgba(16, 185, 129, ${0.3 + (volumeLevel * 0.4)})) brightness(${1 + (volumeLevel * 0.2)})`
-        }}>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div
+          className="relative w-[500px] h-[500px]"
+          style={{
+            transform: `scale(${1 + (volumeLevel * 0.3)})`,
+            filter: `drop-shadow(0 0 ${60 + (volumeLevel * 80)}px rgba(16, 185, 129, ${0.3 + (volumeLevel * 0.4)})) brightness(${1 + (volumeLevel * 0.2)})`,
+            transition: 'transform 0.15s ease-out'
+          }}
+        >
           <VoiceOrb
             hue={160}
             hoverIntensity={orbIntensity}
@@ -179,72 +122,40 @@ export function VoiceInterface({ onDisconnect }) {
         </div>
       </div>
 
+      {/* Status Label */}
+      <div className="fixed top-12 left-1/2 -translate-x-1/2 z-[9999]">
+        <div
+          className="flex items-center gap-2.5 px-8 py-3 bg-white rounded-3xl shadow-lg"
+          style={{ border: `2px solid ${statusInfo.color}` }}
+        >
+          <div
+            className="w-2 h-2 rounded-full"
+            style={{
+              background: statusInfo.color,
+              animation: isOrbActive ? 'pulse 2s infinite' : 'none'
+            }}
+          />
+          <span
+            className="text-base font-semibold"
+            style={{ color: statusInfo.color }}
+          >
+            {statusInfo.text}
+          </span>
+        </div>
+      </div>
+
       {/* Controls at bottom */}
-      <div style={{
-        position: 'fixed',
-        bottom: '60px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        display: 'flex',
-        gap: '24px',
-        zIndex: 9999
-      }}>
+      <div className="fixed bottom-[60px] left-1/2 -translate-x-1/2 flex gap-6 z-[9999]">
         <button
           onClick={toggleMicrophone}
-          style={{
-            width: '72px',
-            height: '72px',
-            borderRadius: '50%',
-            border: '3px solid #10b981',
-            background: 'white',
-            color: '#10b981',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#10b981';
-            e.currentTarget.style.color = 'white';
-            e.currentTarget.style.transform = 'scale(1.05)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'white';
-            e.currentTarget.style.color = '#10b981';
-            e.currentTarget.style.transform = 'scale(1)';
-          }}
+          className="w-[72px] h-[72px] rounded-full border-4 border-emerald-500 bg-white text-emerald-500 flex items-center justify-center cursor-pointer transition-all duration-200 shadow-lg hover:bg-emerald-500 hover:text-white hover:scale-105"
         >
           {isMicEnabled ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
         </button>
 
         <button
           onClick={onDisconnect}
-          style={{
-            width: '72px',
-            height: '72px',
-            borderRadius: '50%',
-            border: '3px solid #ef4444',
-            background: 'white',
-            color: '#ef4444',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            transition: 'all 0.2s',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#ef4444';
-            e.currentTarget.style.color = 'white';
-            e.currentTarget.style.transform = 'scale(1.05)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'white';
-            e.currentTarget.style.color = '#ef4444';
-            e.currentTarget.style.transform = 'scale(1)';
-          }}
+          className="w-[72px] h-[72px] rounded-full border-4 border-red-500 bg-white text-red-500 flex items-center justify-center cursor-pointer transition-all duration-200 shadow-lg hover:bg-red-500 hover:text-white hover:scale-105"
         >
           <X className="w-6 h-6" />
         </button>
