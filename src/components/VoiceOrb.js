@@ -1,15 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle, Vec3 } from 'ogl';
 
-export function VoiceOrb({
-  hue = 160, // Teal/green hue
-  hoverIntensity = 0.2,
-  rotateOnHover = true,
-  forceHoverState = false
-}) {
-  const ctnDom = useRef(null);
-
-  const vert = /* glsl */ `
+const vert = /* glsl */ `
     precision highp float;
     attribute vec2 position;
     attribute vec2 uv;
@@ -20,7 +12,7 @@ export function VoiceOrb({
     }
   `;
 
-  const frag = /* glsl */ `
+const frag = /* glsl */ `
     precision highp float;
 
     uniform float iTime;
@@ -167,6 +159,14 @@ export function VoiceOrb({
       gl_FragColor = vec4(col.rgb * col.a, col.a);
     }
   `;
+
+export function VoiceOrb({
+  hue = 160, // Teal/green hue
+  hoverIntensity = 0.2,
+  rotateOnHover = true,
+  forceHoverState = false
+}) {
+  const ctnDom = useRef(null);
 
   useEffect(() => {
     const container = ctnDom.current;

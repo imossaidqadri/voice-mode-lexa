@@ -18,10 +18,10 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "dev": "bun run react-scripts start",
-    "start": "bun run react-scripts start",
-    "build": "bun run react-scripts build",
-    "test": "bun run react-scripts test",
+    "dev": "bun run react-app-rewired start",
+    "start": "bun run react-app-rewired start",
+    "build": "bun run react-app-rewired build",
+    "test": "bun run react-app-rewired test",
     "eject": "bun run react-scripts eject"
   },
   "eslintConfig": {
@@ -41,5 +41,9 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "customize-cra": "^1.0.0",
+    "react-app-rewired": "^2.2.1"
   }
 }

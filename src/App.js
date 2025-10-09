@@ -69,6 +69,7 @@ function App() {
     if (!sessionData && !loading) {
       connectToAssistant();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
